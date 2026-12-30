@@ -1,4 +1,6 @@
 ﻿// ============ EMPLOYEE DATA ============
+using System.Net.WebSockets;
+
 string employeeName = "Mona Adel";
 decimal basicSalary = 8000m;
 decimal grossSales = 210000m;
@@ -9,14 +11,35 @@ decimal monthlyTarget = 120000m;
 bool isValid = true;
 string errorMessage = "";
 
-if (isValid)
+if (basicSalary < 0m)
 {
-   
+    isValid = false;
+    Console.WriteLine( errorMessage = "Error: Basic salary cannot be negative.");
+}
+else if (grossSales < 0m)
+{
+    isValid = false;
+    Console.WriteLine(errorMessage = "Error: Gross sales cannot be negative.");
+}
+else if (returnedProducts < 0m)
+{
+    isValid = false;
+    Console.WriteLine(errorMessage = "Error: Returned products value cannot be negative.");
+}
+else if (returnedProducts > grossSales)
+{
+    isValid = false;
+    Console.WriteLine(errorMessage = "Error: Returned products value cannot exceed gross sales.");
 }
 
+else if (monthlyTarget <= 0m)
+{
+    isValid = false;
+    Console.WriteLine(errorMessage = "Error: Monthly target must be greater than zero.");
+}
 else
 {
-
+    Console.WriteLine(errorMessage);
 }
 
 
