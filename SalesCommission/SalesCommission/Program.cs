@@ -48,7 +48,7 @@ decimal netSales = grossSales - returnedProducts;
 
 decimal achievementPct = (netSales / monthlyTarget) * 100m;
 
-decimal returnRate = (returnedProducts / grossSales) * 100m;
+decimal returnRate = grossSales == 0m ? 0m : (returnedProducts / grossSales) * 100m;
 decimal commissionDeduction = returnRate > 10m ? originalCommission * 0.50m : 0m;
 decimal finalCommission = originalCommission - commissionDeduction;
 
@@ -79,3 +79,4 @@ Console.WriteLine($"Commission Rate     : {commissionRatePct:0.##}%");
 Console.WriteLine($"Original Commission : {originalCommission.ToString("N2", culture)} EGP");
 Console.WriteLine($"Commission Deduction: {commissionDeduction.ToString("N2", culture)} EGP");
 Console.WriteLine($"Final Commission    : {finalCommission.ToString("N2", culture)} EGP");
+Console.WriteLine($"Performance Bonus   : {performanceBonus.ToString("N2", culture)} EGP");
