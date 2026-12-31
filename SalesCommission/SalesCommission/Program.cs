@@ -63,6 +63,7 @@ else
     commissionRatePct = 8m;
 
 decimal performanceBonus = (achievementPct >= 150m && returnRatePct <= 5m) ? 2000m : 0m;
+decimal finalCompensation = basicSalary + finalCommission + performanceBonus;
 
 
 // ============ REPORT ============
@@ -79,4 +80,6 @@ Console.WriteLine($"Commission Rate     : {commissionRatePct:0.##}%");
 Console.WriteLine($"Original Commission : {originalCommission.ToString("N2", culture)} EGP");
 Console.WriteLine($"Commission Deduction: {commissionDeduction.ToString("N2", culture)} EGP");
 Console.WriteLine($"Final Commission    : {finalCommission.ToString("N2", culture)} EGP");
+Console.WriteLine($"Performance Bonus   : {performanceBonus.ToString("N2", culture)} EGP");
+Console.WriteLine($"Final Compensation  : {finalCompensation.ToString("N2", culture)} EGP");
 Console.WriteLine($"Performance Bonus   : {performanceBonus.ToString("N2", culture)} EGP");
