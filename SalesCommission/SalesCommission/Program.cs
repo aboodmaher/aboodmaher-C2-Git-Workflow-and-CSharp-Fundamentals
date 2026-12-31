@@ -72,3 +72,8 @@ Console.WriteLine($"Returned Products   : {returnedProducts.ToString("N2", cultu
 Console.WriteLine($"Net Sales           : {netSales.ToString("N2", culture)} EGP");
 Console.WriteLine($"Monthly Target      : {monthlyTarget.ToString("N2", culture)} EGP");
 Console.WriteLine($"Target Achievement  : {achievementPct.ToString("N2", culture)}%");
+Console.WriteLine($"Return Rate         : {returnRatePct.ToString("N2", culture)}%");
+Console.WriteLine($"Commission Rate     : {commissionRatePct:0.##}%");
+Console.WriteLine($"Original Commission : {originalCommission.ToString("N2", culture)} EGP");
+Console.WriteLine($"Commission Deduction: {commissionDeduction.ToString("N2", culture)} EGP");
+Console.WriteLine($"Final Commission    : {finalCommission.ToString("N2", culture)} EGP");
