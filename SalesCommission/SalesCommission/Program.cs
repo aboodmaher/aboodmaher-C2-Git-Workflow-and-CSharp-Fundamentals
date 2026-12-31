@@ -64,6 +64,15 @@ else
 
 decimal performanceBonus = (achievementPct >= 150m && returnRatePct <= 5m) ? 2000m : 0m;
 decimal finalCompensation = basicSalary + finalCommission + performanceBonus;
+string performanceStatus;
+if (achievementPct >= 150m)
+    performanceStatus = "Outstanding";
+else if (achievementPct >= 100m)
+    performanceStatus = "Target Achieved";
+else if (achievementPct >= 50m)
+    performanceStatus = "Below Target";
+else
+    performanceStatus = "Needs Improvement";
 
 
 // ============ REPORT ============
@@ -83,3 +92,4 @@ Console.WriteLine($"Final Commission    : {finalCommission.ToString("N2", cultur
 Console.WriteLine($"Performance Bonus   : {performanceBonus.ToString("N2", culture)} EGP");
 Console.WriteLine($"Final Compensation  : {finalCompensation.ToString("N2", culture)} EGP");
 Console.WriteLine($"Performance Bonus   : {performanceBonus.ToString("N2", culture)} EGP");
+Console.WriteLine($"Performance Status  : {performanceStatus}");
