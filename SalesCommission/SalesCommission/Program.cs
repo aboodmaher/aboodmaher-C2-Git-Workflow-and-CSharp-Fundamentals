@@ -61,3 +61,9 @@ else if (achievementPct < 150m)
     commissionRatePct = 5m;
 else
     commissionRatePct = 8m;
+
+
+// ============ REPORT ============
+Console.WriteLine("MONTHLY SALES COMPENSATION REPORT");
+Console.WriteLine($"Employee Name       : {employeeName}");
+Console.WriteLine($"Basic Salary        : {basicSalary.ToString("N2", culture)} EGP");
