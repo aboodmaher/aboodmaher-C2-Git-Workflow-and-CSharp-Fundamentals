@@ -22,3 +22,5 @@ else
 
 // ============ CALCULATIONS ============
 decimal netSales = grossSales - returnedProducts;
+
+decimal achievementPct = (netSales / monthlyTarget) * 100m;
