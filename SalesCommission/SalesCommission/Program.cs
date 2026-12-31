@@ -48,6 +48,10 @@ decimal netSales = grossSales - returnedProducts;
 
 decimal achievementPct = (netSales / monthlyTarget) * 100m;
 
+decimal returnRate = (returnedProducts / grossSales) * 100m;
+decimal commissionDeduction = returnRate > 10m ? originalCommission * 0.50m : 0m;
+decimal finalCommission = originalCommission - commissionDeduction;
+
 decimal commissionRatePct;
 if (achievementPct < 50m)
     commissionRatePct = 0m;
