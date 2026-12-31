@@ -1,6 +1,4 @@
 ﻿// ============ EMPLOYEE DATA ============
-using System.Net.WebSockets;
-using System.Globalization;
 
 string employeeName = "Mona Adel";
 decimal basicSalary = 8000m;
@@ -15,28 +13,28 @@ string errorMessage = "";
 if (basicSalary < 0m)
 {
     isValid = false;
-    Console.WriteLine( errorMessage = "Error: Basic salary cannot be negative.");
+    errorMessage = "Error: Basic salary cannot be negative.";
 }
 else if (grossSales < 0m)
 {
     isValid = false;
-    Console.WriteLine(errorMessage = "Error: Gross sales cannot be negative.");
+    errorMessage = "Error: Gross sales cannot be negative.";
 }
 else if (returnedProducts < 0m)
 {
     isValid = false;
-    Console.WriteLine(errorMessage = "Error: Returned products value cannot be negative.");
+    errorMessage = "Error: Returned products value cannot be negative.";
 }
 else if (returnedProducts > grossSales)
 {
     isValid = false;
-    Console.WriteLine(errorMessage = "Error: Returned products value cannot exceed gross sales.");
+    errorMessage = "Error: Returned products value cannot exceed gross sales.";
 }
 
 else if (monthlyTarget <= 0m)
 {
     isValid = false;
-    Console.WriteLine(errorMessage = "Error: Monthly target must be greater than zero.");
+    errorMessage = "Error: Monthly target must be greater than zero.";
 }
 
 
@@ -48,7 +46,7 @@ if (isValid)
     decimal achievementPct = (netSales / monthlyTarget) * 100m;
 
     decimal returnRate = grossSales == 0m ? 0m : (returnedProducts / grossSales) * 100m;
-    decimal returnRatePct = grossSales == 0m ? 0m : (returnedProducts / grossSales) * 100m;
+   
     
     decimal commissionRatePct;
     if (achievementPct < 50m)
@@ -60,7 +58,7 @@ if (isValid)
     else
         commissionRatePct = 8m;
 
-    decimal performanceBonus = (achievementPct >= 150m && returnRatePct <= 5m) ? 2000m : 0m;
+    decimal performanceBonus = (achievementPct >= 150m && returnRate <= 5m) ? 2000m : 0m;
     decimal originalCommission = netSales * (commissionRatePct / 100m);
     decimal commissionDeduction = returnRate > 10m ? originalCommission * 0.50m : 0m;
     decimal finalCommission = originalCommission - commissionDeduction;
@@ -77,27 +75,35 @@ if (isValid)
 
 
     // ============ REPORT ============
-    var culture = CultureInfo.InvariantCulture;
-    Console.WriteLine("MONTHLY SALES COMPENSATION REPORT");
+    
+    Console.WriteLine("===========================================================================");
+    Console.WriteLine("                MONTHLY SALES COMPENSATION REPORT");
+    Console.WriteLine("===========================================================================");
     Console.WriteLine($"Employee Name       : {employeeName}");
-    Console.WriteLine($"Basic Salary        : {basicSalary.ToString()} EGP");
-    Console.WriteLine($"Gross Sales         : {grossSales.ToString()} EGP");
-    Console.WriteLine($"Returned Products   : {returnedProducts.ToString()} EGP");
-    Console.WriteLine($"Net Sales           : {netSales.ToString()} EGP");
-    Console.WriteLine($"Monthly Target      : {monthlyTarget.ToString()} EGP");
-    Console.WriteLine($"Target Achievement  : {achievementPct.ToString()}%");
-    Console.WriteLine($"Return Rate         : {returnRatePct.ToString()}%");
+    Console.WriteLine($"Basic Salary        : {basicSalary.ToString("N2")} EGP");
+    Console.WriteLine();
+    Console.WriteLine("------------------------------------------------");
+    Console.WriteLine($"Gross Sales         : {grossSales.ToString("N2")} EGP");
+    Console.WriteLine($"Returned Products   : {returnedProducts.ToString("N2")} EGP");
+    Console.WriteLine($"Net Sales           : {netSales.ToString("N2")} EGP");
+    Console.WriteLine($"Monthly Target      : {monthlyTarget.ToString("N2")} EGP");
+    Console.WriteLine($"Target Achievement  : {achievementPct.ToString("N2")}%");
+    Console.WriteLine($"Return Rate         : {returnRate.ToString("N2")}%");
+    Console.WriteLine();
+    Console.WriteLine("------------------------------------------------");
     Console.WriteLine($"Commission Rate     : {commissionRatePct:0.##}%");
-    Console.WriteLine($"Original Commission : {originalCommission.ToString()} EGP");
-    Console.WriteLine($"Commission Deduction: {commissionDeduction.ToString()} EGP");
-    Console.WriteLine($"Final Commission    : {finalCommission.ToString()} EGP");
-    Console.WriteLine($"Performance Bonus   : {performanceBonus.ToString()} EGP");
-    Console.WriteLine($"Final Compensation  : {finalCompensation.ToString()} EGP");
+    Console.WriteLine($"Original Commission : {originalCommission.ToString("N2")} EGP");
+    Console.WriteLine($"Commission Deduction: {commissionDeduction.ToString("N2")} EGP");
+    Console.WriteLine($"Final Commission    : {finalCommission.ToString("N2")} EGP");
+    Console.WriteLine($"Performance Bonus   : {performanceBonus.ToString("N2")} EGP");
+    Console.WriteLine();
+    Console.WriteLine("------------------------------------------------");
+    Console.WriteLine($"Final Compensation  : {finalCompensation.ToString("N2")} EGP");
     Console.WriteLine($"Performance Status  : {performanceStatus}");
 }
 else
 {
-    Console.WriteLine("Cannot generate report due to validation errors.");
+    Console.WriteLine($"Error: {errorMessage}");
 }
 
 
