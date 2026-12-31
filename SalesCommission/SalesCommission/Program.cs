@@ -67,3 +67,8 @@ else
 Console.WriteLine("MONTHLY SALES COMPENSATION REPORT");
 Console.WriteLine($"Employee Name       : {employeeName}");
 Console.WriteLine($"Basic Salary        : {basicSalary.ToString("N2", culture)} EGP");
+Console.WriteLine($"Gross Sales         : {grossSales.ToString("N2", culture)} EGP");
+Console.WriteLine($"Returned Products   : {returnedProducts.ToString("N2", culture)} EGP");
+Console.WriteLine($"Net Sales           : {netSales.ToString("N2", culture)} EGP");
+Console.WriteLine($"Monthly Target      : {monthlyTarget.ToString("N2", culture)} EGP");
+Console.WriteLine($"Target Achievement  : {achievementPct.ToString("N2", culture)}%");
