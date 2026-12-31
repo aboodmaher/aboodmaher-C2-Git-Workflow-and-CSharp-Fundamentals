@@ -62,6 +62,8 @@ else if (achievementPct < 150m)
 else
     commissionRatePct = 8m;
 
+decimal performanceBonus = (achievementPct >= 150m && returnRatePct <= 5m) ? 2000m : 0m;
+
 
 // ============ REPORT ============
 Console.WriteLine("MONTHLY SALES COMPENSATION REPORT");
